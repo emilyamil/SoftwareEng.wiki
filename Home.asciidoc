@@ -1,0 +1,286 @@
+Welcome to the SoftwareEng wiki!
+Ca$ino
+
+Software Requirements Specification
+
+Version 1.1
+4/25/2021
+
+Alex Parker, Emily Miller, Ryan Lange, & William Palmer
+Lead Software Engineers
+
+Prepared for
+CS 372—Software Engineering 
+Instructor: Tanim Ahsan
+Spring 2021
+
+Revision History
+
+3/15/2021
+Version 1.0
+Group 3
+Establish SRS
+4/25/2021
+Version 1.1
+Emily Miller
+Edit SRS 
+
+Table of Contents
+-----------------
+
+1. Introduction	
+
+1.1 Purpose
+1.2 Scope	
+1.3 Definitions, Acronyms, and Abbreviations
+1.4 References
+1.5 Overview
+
+2. General Description
+
+2.1 Product Perspective
+2.2 Product Functions
+2.3 User Characteristics
+2.4 General Constraints
+2.5 Assumptions and Dependencies
+
+3. Specific Requirements
+	
+3.1 External Interface Requirements
+3.1.1 User Interfaces
+3.1.2 Hardware Interfaces
+3.1.3 Software Interfaces
+3.1.4 Communications Interfaces	
+3.2 Functional Requirements	
+3.2.1 Profile creation and selection	
+3.2.2 Game Selection	
+3.2.3 Gameplay	
+3.2.4 Help	
+3.3 Use Cases	
+3.3.1 Use Case #1: No username	
+3.3.2 Use Case #2: Username	
+3.4 Classes/Objects	
+3.4.1 Controller Class	
+3.4.2 Slots Class	
+3.4.3 Wheel Class	
+3.5 Non-Functional Requirements
+3.5.1 Performance	
+3.5.2 Reliability	
+3.5.3 Availability	
+3.5.4 Security	
+3.5.5 Maintainability	
+3.5.6 Portability	
+3.6 Inverse Requirements	
+3.7 Design Constraints	
+3.8 Logical Database Requirements
+	
+4. Analysis Models	
+
+4.1 Sequence Diagrams
+4.2 Data Flow Diagrams (DFDs)
+
+5. Change Management Process
+
+A. Appendices	
+
+A.1 Appendix 1	
+A.2 Appendix 2
+
+----------------
+
+1. Introduction
+1.1 Purpose
+		The main purpose of this document is to outline a Software Requirements Specification including significant requirements, the software’s environment, responses to user interaction, and references to figures and any external documentation. This SRS is intended for the Project Group 3, CS372 Instructor Ahsan, and any other CS faculty, using the IEEE guideline 830 complying with Standard 12207.1-1997. The document can serve as a baseline for future modifications when necessary, including future versions of the SRS document and any changes in requirements.
+1.2 Scope
+	1.2.1
+		The software product to be produced by Group 3 is titled Ca$ino intended for a Software Engineering course project.
+	1.2.2 
+		This application will allow users to:
+Create a personalized username which can be saved independent of other users
+Choose different casino games to play from a centralized menu
+Play each game following standard casino game rules in a fair and balanced system with interaction from the user when appropriate
+Bet “chips” (in-game currency) like points with no real monetary value on individual games played, and gain or lose chips based on the game results
+Clearly display the results of the game and the impact on the user’s points
+View total number of chips based on progress from playing the games over time
+Smoothly transition between different games
+	This application should not:
+Affect other aspects of the user’s computer system
+Crash, have visual bugs, fail to update 
+1.2.3
+		One goal of this application is to allow the user to create a username upon their in-game submission in order to track their progress and points over time to create a sense of progression and win/loss incentives. Another objective is the ability for end users to play entertaining and balanced casino games following standard game rules. They should be able to access the specific rules and guide to using the application. A benefit would be adding music to create an appropriate atmosphere during application use. Group 3 aims to create and implement appealing visuals, such as a dealer at the card tables and animations for slot machines with clear results and point addition or subtraction displayed. The application should run smoothly without crashing or excessive loading times. 
+1.3 Definitions, Acronyms, and Abbreviations
+		1.3.1 GUI: Graphical User Interface
+		1.3.2 API: Application Programming Interface
+1.4 References
+		Unity Manual - System requirements for Unity 2020.2
+				Manual: System requirements for Unity 2020 LTS
+		Tsui, F., Karam, O. Bernal,B. Essentials of Software Engineering: Fourth Edition. Jones & 					Bartlett Learning. 2018.
+		Software Proposal Document Created by Group 3, 2/18/2021
+		Software Development Plan Created by Group 3. 3/3/2021
+		IEEE Std 12207.1-1997, Recommended Practice for Software Requirement Specifications  
+1.5 Overview
+	The SRS contains five major divisions. Section 1 explains the purpose and scope of the project
+and includes necessary definitions of specific terms and references to other important documents.
+Section 2 is an overall description of the product with necessary functions, constraints, and user
+characteristics. Section 3 contains specific requirements, including external interface
+requirements, function requirements, use cases, classes and objects, non-functional requirements,
+inverse requirements, design constraints, database requirements, and any other requirements.
+Section 4 has different analysis models with accompanying diagrams. Section 5 outlines the
+change management process for future versions of the SRS. Appendices are included at the end
+of the document.
+       
+2. General Description
+2.1 Product Perspective
+		This software will not be a follow-on member of an existing product family; rather, it will be its own independent software. Group 3 has no prior related projects. The product is not intended for commercial use and has no existing customers. 
+2.2 Product Functions
+		As a casino game software, the program must have the following functions for an inclusive, entertaining game experience. The software will: 
+
+Allow the user to select and play multiple casino style games
+Play the games in a correct and fair manner
+Provide the user with instructions on how to play the games and use the product
+Present a functional GUI for the user to navigate the software with
+Give point rewards or penalties based on the game played and if it is won or lost
+Allow for the user to bet point values for bigger wins or losses
+Allow the user to create a profile to save progress and point values
+Allow for multiple users to create save files
+2.3 User Characteristics
+		This software is designed around a single ‘player’ user type. The application will not have any sort of administrator, security, or privilege levels. All users will be able to access any functionality within the program, and all users will be able to create and modify profiles.  Only basic computer understanding is required for this software. No background in casino games is needed as instructions will be provided. There is no monetary or commercial use and will be designed for entertainment of the users.
+2.4 General Constraints
+		The casino application will be created within the Unity environment and will be coded in C#. The only constraint that will be prevalent is the need for all developers and users to be able to access Unity. This software should not be limited by any modern hardware requirements other than those necessary to run Unity. Using C# gives all functionalities needed to create and run the software on PC, Mac, and Linux devices. As this is an independent game, we will not be constrained by any regulatory policies. 
+2.5 Assumptions and Dependencies
+		There are not regulatory policies that will limit the development of the product. The biggest dependency for the software product is its reliance on Unity. The Unity Editor system is required for the development of the application and would cause significant changes to the SRS if it became unavailable. Additionally, if Unity would become unavailable or obsolete, it would cause the casino game to be non-functional. Major system support for the software is also required. System and hardware requirements for Unity are further specified in Sections 3.1.2 and 3.1.3 with reference to the Unity Manual. There are no dependencies on interfaces to other applications. Security requirements are only that the software is contained and does not impact other systems. The SRS and project is being submitted in fulfillment of a Software Engineering course project following IEEE guidelines and requirements under the instructor’s direction.
+3. Specific Requirements
+3.1 External Interface Requirements
+3.1.1 User Interfaces
+		The setup for the casino GUI will be similar on the centralized home screen and within individual games. The centralized GUI includes user input for username with freedom of format. Each game will have a unique setup for the play area itself, but profile data such as username (as strings) and point value (as integers) will remain on screen between games. The help menu containing text will also be a constant as the user will be able to access this via an OnClick button from any other screen in the application. These continuous GUI elements will be constrained to the bottom left corner, away from the play area. All play areas will be located center screen and dealer information will be constrained to the top left corner. All games will allow for user input point betting options with slight variants on a betting GUI. Each game has individual output shown based on game results, which are dependent on interactions and inputs by the user. Inputs include: onClick for pulling the lever on the slot machine game. These individual outputs are destined for each separate game GUI. GUIs will be implemented via Unity scenes, using the included UI Toolkit. Documentation is included in the Unity Manual included in Section 1.4 References
+3.1.2 Hardware Interfaces
+		Most standard hardware should be compatible with our software. A standard 1080p resolution and a 16:9 aspect ratio will be used during development. Through Unity, these values can be adjusted to fit other standard screen sizes. We will be taking user input through a combination of a standard keyboard and mouse. A CPU of X64 architecture with SSE2 is required. Direct X 10 Graphics API (Windows), Metal-capable Intel and AMD GPUs (macOS), or OpenGL 3.2+ or Vulkan-capable, Nvidia and AMD GPUs (Linux) are required Graphics API for Unity.
+3.1.3 Software Interfaces
+		The software will be created and run within Unity 2019.4.20; therefore, the casino application must be run on a device that meets Unity requirements. Unity supports common systems such as Windows, macOS, and Linux OS that are running 64 bit versions. Versions of the required OS are: Windows 7, 8, and 10; a minimum of macOS 10.12 and above; and Ubuntu 16.04 and above for Linux. Our software will be implementing Unity libraries and classes from their scripting API. Software requirements and included libraries are available in the Unity Manual in Section 1.4 References. Data from within the program will be stored in a .txt document to keep track of player information and point values. This data will be stored and retrieved using functionalities in C#. Interfaces with other application systems are not required. 
+3.1.4 Communications Interfaces
+		This casino game will not be communicating or transferring data over the internet. All data will be collected and stored internally so no external communication interfaces will be implemented or required.
+3.2 Functional Requirements
+3.2.1 Profile creation and selection
+		3.2.4.1: This software shall allow users to create profiles to save and store their personal point values. They will be able to go back to different profiles to continue to play.
+		3.2.4.2: The profile selection and creation will take a combination of mouse and keyboard inputs. A name must be entered via keyboard and confirmed via mouse click to create a new profile. To select a profile, the user must remember the name that was entered to retrieve the information and select via mouse input.
+		3.2.4.3: The program will take this entered information and assign the name and point values to a text document. When a profile is asked to be retrieved, the program shall retrieve the data based off of the username provided. It will grab all existing point values associated with the username and carry them back into the program.
+		3.2.4.4: The creation and selection screen should output the selected user and their point values to the bottom left part of the UI that contains this information. When a new user is selected it will replace this information and save the old info.
+		3.2.4.5: Any username that already exists in the database should not be allowed, and the program will prompt for a new username to be selected. Username input will not be limited to only letter characters and will have a space limit to ensure it does not exceed allocated memory and can be properly displayed.
+3.2.2 Game Selection
+		3.2.1.1: One of the primary functions within the application, the user shall select and start a game through the centralized UI.
+		3.2.1.2: For this selection, the game will take user input from the mouse on the centralized UI.
+		3.2.1.3: The program will take this selection of the specific game from the UI as an OnClick event and retrieve data for the new game that has been selected.
+		3.2.1.4: The output will be the user being moved to a new UI that will prompt them to start a new game.
+		3.2.1.5: Any errors during this function will keep the user on the main menu and prompt the error if an individual game fails to launch.
+3.2.3 Gameplay
+		3.2.2.1: All games shall be playable and functional. This group of functions will allow the user to play against the game system AI, bet points, and win or lose for each game.
+		3.2.2.2: The games will all take input from the mouse on the UI by the user selecting button inputs or clicking on elements of the game itself, like cards or slot machine levers.
+		3.2.2.3: The program will process these inputs as attached to assigned functions. If an input to increase the bet is chosen, the program will respond by increasing the bet and displaying the value. When the user is ready to play, the program will run through whichever game was chosen.
+		3.2.2.4: The game will output whether the user won or lost, the amount of points gained or lost, a new total amount, and a prompt to play again or return to the main menu.
+		3.2.2.5: If there is an error in the input from the user, the program will respond asking them to enter a valid value. This could be the case for bets above their current point value or trying to enter a number that does not exist within the game.
+3.2.4 Help
+		3.2.3.1: A help screen shall be provided for each game and for the program as a whole. These will walk the player through how to play each game fundamentally as well as within the context of the program.
+		3.2.3.2: Help menu options will be selected via button inputs from the UI from the centralized screen or the individual game screens.
+		3.2.3.3: The program will choose which help screen to display based off of the current game being played or the game selected in the help menu.
+		3.2.3.4: The game will output the user’s selection as a group of instructional paragraphs that explain the game, as well as how to play it in the software.
+		3.2.3.5: Any errors in this screen will direct the user back to the main menu.
+3.3 Use Cases
+3.3.1 Use Case #1: No username
+		A user without a profile will simply enter the program upon launch and select a game to play. After selecting a game, they will be given the option to start a round of the game, bet above the base point bet, or get help. If they select the help option, they will be brought to the help screen where they can get more information on how to play the game by showing exact rules within the software and as a whole. They will be given the option to back out of the help screen directly to the game they were playing. Once there, they can choose again to play the game with the minimum bet or to bet more. If they choose to add to the bet, they can select by how much and this value will be stored. After that they will be prompted to start the game. 
+		Here the program will run through the game that they selected. If the user selects Black Jack, they would be dealt cards, and then prompted with a choice to grab another card or not to. If the user selects roulette, they would be prompted to choose a space to set their bet on. If a user selects a slot machine, they would be prompted to pull the lever. At the end of each individual game, a new point value is given based on if the user won or lost. The game will then display a prompt to play again or to return to the main menu. From the main menu they can then choose to store a profile if they wish to retain their point values for future playthroughs, they can choose to play another game, or they can choose to exit.
+3.3.2 Use Case #2: Username
+		A user with a profile will go through the same process as stated for User Case #1 under 3.3.1, but before gameplay starts they will have to retrieve their profile. On the main menu instead of selecting a game, they will first select a profile. Here, they will type in their username and retrieve their profile. This will adjust their point value accordingly. The user then interacts with the same sequence as previously described for the prior end user: choose their game, view the help screen if desired, place their bet within the game, pull the lever/select a space, view the game results, and choose to play again or return to the menu. Once they are done playing, they will want to save their new point value back to the same username by selecting the save profile option on the profile menu before exiting the application.
+
+3.4 Classes / Objects
+3.4.1 Controller Class
+		3.4.1.1: Class that all game objects will derive from. Contains the building blocks for every game type and betting options. Controls how the user is able to navigate between games and interfaces.
+		3.4.1.2: Contains functions to calculate point values, win and loss conditions, and betting functions. Contains the functions to change from the main menu into a game interface. Calls on the different game types and their UI to start a new instance of a game when selected. Also allows for the help and profile menus to be selected
+3.4.2  Slots Class
+		3.4.2.1: Allows for the player to interact with the slot machine and interacts with the Controller to obtain winning and losing information.
+		3.4.2.2: Contains functions to take user input to spin the slot machine and keep the UI updated.
+3.4.3 Wheel Class
+		3.4.3.1: Allows the roulette game to properly function with the wheel and ball mechanisms 
+		3.4.3.2:. Contains functions to start, slowdown, and reset the spinning within the roulette wheel.
+3.5 Non-Functional Requirements
+3.5.1 Performance
+		The program’s performance should be consistent from computer to computer. Downtime between inputs from the user to the response of the game should be processed in less than a second. As Unity 2019.4.20 is compatible on a multitude of operating systems, the game's performance across the board should be a similar experience regarding response time and visuals. Retrieving and storing profile data should be less than a second. Any transitions between menus should only take a second and any inputs registered into betting or gameplay should be almost instantaneous. Only one user at a time is supported.
+3.5.2 Reliability
+		The program should run smoothly from game to game and menu to menu. Changing games should be a simple process and going from game to menu should not cause any issues. Stored profile data should be easily retrievable. Profile information should not be lost or corrupted upon a program crash. 
+3.5.3 Availability
+		The program should be available on any platform that is supported by Unity. This would include Windows, Mac, and Linux devices. In another sense, the program shall be available to  any demographic of player able to download and run the application. The program should support a fun playstyle for those who are just learning and those who are masters at the games provided. Any skill level of gameplay and computer knowledge should be able to use the software.
+3.5.4 Security
+		The program will not require any security features or provide any security threat. The program will be maintained on the single device with no connection or communication to other devices. Usernames stored should not be anything confidential and will not be connected to a password or other account. Considering the user’s points are not connected to any real monetary values, there is not a concern in maintaining the privacy of this information. Versions of the program code will be tracked by the Group 3 team, and any modifications of this code are at the discretion and responsibility of the user.
+3.5.5 Maintainability
+		The program should be easily maintained and self-sufficient. It will not need to follow Unity updates to function, as Unity 2019.4.20 is an older supported release. If an update was needed to be issued, the users would have to get the updated program files directly from the team as the game will not have its own updater tool. 
+3.5.6 Portability
+		The program will be able to be transferred between operating systems, as long as they are using the same versions of Unity. Portability will be dependent on the PC that the program is being transferred to a PC that is Unity compatible. These requirements are outlined in Sections 3.1.2 and 3.1.3. If the system requirements are met for Unity, users should not have any issues with files being host dependent.
+
+3.6 Inverse Requirements
+		The application will not affect or interfere with other elements of the user’s computer.
+3.7 Design Constraints
+		This software will not be limited by any hardware or software limitations aside from those required by Unity, outlined in hardware and software requirement Sections 3.1.2 and 3.1.3. As this is an independent project, the product will not be hindered by company policies or standards.
+3.8 Logical Database Requirements
+		The game will be using a text file as a ‘database’ for the player profiles. This will be implemented using C# libraries. The text document will not require much storage as it will only be storing one String and one Integer value for each profile created. Data could be edited outside of the program by simply editing the text document, but because this is a game for entertainment and does not store sensitive personal information, integrity is not of critical importance. Data stored this way could be backed up or transferred quite easily by simply copying the document. 
+
+4. Analysis Models
+4.1 Sequence Diagrams
+		The following sequence diagrams illustrate the interactions within the individual games of the system. The objects and their functions are displayed which shows how they interact.
+
+4.1.1 Blackjack
+		This sequence diagram shows functions that occur between the game, cards, dealer, and user objects. The game has functions to receive the user’s bets, deal the cards, and compare standings after different points in the game. The cards check the value of the dealer and user’s cards. The dealer and user are each able to draw more cards, and the value of their cards determine the game results.
+
+
+4.1.3 Roulette 
+		This sequence diagram shows functions that occur between the game, roulette wheel, dealer, and user objects. The game first takes bets. The roulette wheel then receives the choices of the dealer and user. The game rolls the wheel which determines the winning value. The dealer and user then have a check for if their choices match the winning value for the game result value.
+
+
+
+
+
+
+
+4.2 Data Flow Diagrams (DFDs)
+		A Data Flow Diagram shows the flow of information within the program. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+4.3 State-Transition Diagrams (STDs)
+		A state-transition diagram shows the changes that occur in the system over time, such as when an action changes the game state. 
+
+4.3.1 BlackJack 
+
+4.3.2 Roulette
+
+
+5. Change Management Process
+		Any changes that need to be done on the SRS will be passed through and executed by the members of Group 3. Each member has shared access to this document and is responsible for designated sections. Any specific change to any section will be discussed by the entire group first, and then edited by the member who has responsibility for that section. The finalized document will then be reviewed by the group and submitted by a designated team member for approval as a part of the Software Engineering course project. Any edits that come from the approval process will again be handled by the entire team and distributed by section.
+A. Appendices
+A.1 Appendix 1
+		Initial Factories and Classes
+
+
+
+A.2 Appendix 2
+	Mockup Game Screens/Layout Examples
+		Centralized Interface layout screen including buttons for play, help and quit.
+
+Screen layout for the player creator where the user would enter their username and a button to begin playing.
+Screen layout to display individual games with user’s profile information contained in the bottom left. Username is displayed along with the user’s chip value.
