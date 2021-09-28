@@ -89,6 +89,7 @@ A.2 Appendix 2
 ----------------
 
 1. Introduction
+----------
 1.1 Purpose
 		The main purpose of this document is to outline a Software Requirements Specification including significant requirements, the software’s environment, responses to user interaction, and references to figures and any external documentation. This SRS is intended for the Project Group 3, CS372 Instructor Ahsan, and any other CS faculty, using the IEEE guideline 830 complying with Standard 12207.1-1997. The document can serve as a baseline for future modifications when necessary, including future versions of the SRS document and any changes in requirements.
 1.2 Scope
@@ -130,6 +131,7 @@ change management process for future versions of the SRS. Appendices are include
 of the document.
        
 2. General Description
+----------
 2.1 Product Perspective
 		This software will not be a follow-on member of an existing product family; rather, it will be its own independent software. Group 3 has no prior related projects. The product is not intended for commercial use and has no existing customers. 
 2.2 Product Functions
